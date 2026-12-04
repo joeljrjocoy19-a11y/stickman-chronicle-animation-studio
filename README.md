@@ -47,4 +47,4 @@ The starter does not bundle FFmpeg or a TTS service.
 5. Keep dialogue, music, SFX and visual action aligned on the same timeline.
 
 ## Starter episode
-**The Great Banana Disaster** — a 32-second vertical comedy short featuring Alex, Lily, and Max.
+**The Banana Trap** — a 25-second vertical comedy short made of five connected 5-second clips featuring Alex, Lily, and Max. See `CLIPS.md` for the storyboard.
