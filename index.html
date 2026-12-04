@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stickman Chronicles Animation Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#17212b;color:#f4f7f9;font:16px Arial,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center}
+main{width:min(96vw,720px);padding:18px}h1{font-size:22px;margin:0 0 12px}
+.stage{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 12px 40px #0006}
+canvas{display:block;width:100%;height:auto}
+.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+button{background:#f28482;color:#17212b;border:0;border-radius:9px;padding:10px 16px;font-weight:bold;cursor:pointer}
+input{flex:1;min-width:140px}#readout{font-family:monospace;color:#c8d3dc}
+</style>
+</head>
+<body><main>
+<h1>Stickman Chronicles – Animation Preview</h1>
+<div class="stage"><canvas id="film"></canvas></div>
+<div class="controls">
+<button id="play">Play</button><button id="pause">Pause</button>
+<input id="seek" type="range" min="0" max="32" step="0.01" value="0">
+<span id="readout">0.00s</span>
+</div>
+<audio id="music" src="./out/music.wav" preload="auto"></audio>
+</main>
+<script type="module">
+import { score } from "./score.js";
+import { drawFrame } from "./film.js";
+const canvas=document.querySelector("#film"),ctx=canvas.getContext("2d");
+canvas.width=score.meta.width;canvas.height=score.meta.height;
+const seek=document.querySelector("#seek"),readout=document.querySelector("#readout"),audio=document.querySelector("#music");
+seek.max=score.meta.duration;
+let playing=false,startAt=0,offset=0,raf=0;
+function render(t){drawFrame(ctx,t,score);seek.value=t;readout.textContent=t.toFixed(2)+"s";}
+function tick(now){if(!playing)return;const t=Math.min(score.meta.duration,offset+(now-startAt)/1000);render(t);if(t>=score.meta.duration){playing=false;audio.pause();return;}raf=requestAnimationFrame(tick);}
+document.querySelector("#play").onclick=()=>{if(playing)return;if(offset>=score.meta.duration)offset=0;playing=true;startAt=performance.now();audio.currentTime=offset;audio.play().catch(()=>{});raf=requestAnimationFrame(tick);};
+document.querySelector("#pause").onclick=()=>{playing=false;cancelAnimationFrame(raf);offset=Number(seek.value);audio.pause();};
+seek.oninput=()=>{offset=Number(seek.value);render(offset);if(playing){startAt=performance.now();audio.currentTime=offset;}};
+render(0);
+</script></body></html>
