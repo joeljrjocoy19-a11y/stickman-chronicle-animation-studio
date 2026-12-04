@@ -33,7 +33,7 @@ export function drawFrame(ctx, t, score) {
   ctx.font = "bold 48px Arial";
   ctx.fillText(scene.title, meta.width/2, 110);
 
-  if (t >= 10 && t < 25) {
+  if (t >= 5 && t < 25) {
     const bx = meta.width*0.50, by = meta.height*0.765;
     ctx.save(); ctx.translate(bx,by); ctx.rotate(-0.18);
     ctx.strokeStyle = "#e9b949"; ctx.lineWidth = 28; ctx.lineCap = "round";
