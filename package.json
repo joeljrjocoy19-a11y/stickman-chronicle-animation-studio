@@ -1,0 +1,14 @@
+{
+  "name": "stickman-chronicles-animation-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "audio": "node song.js",
+    "serve": "node scripts/serve.js",
+    "render": "node scripts/render.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.50.0"
+  }
+}
